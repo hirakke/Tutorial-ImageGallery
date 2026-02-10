@@ -5,14 +5,17 @@
 //  Created by Keiju Hiramoto on 2026/02/10.
 //
 
-import Foundation
+import SwiftUI
 import SwiftData
 
-@Model
-final class Item {
-    var timestamp: Date
-    
-    init(timestamp: Date) {
-        self.timestamp = timestamp
+struct Item: Identifiable{
+    let id = UUID()
+    let url: URL
+}
+
+extension Item: Equatable {
+    static func ==(lhs: Item, rhs: Item) -> Bool{
+        return lhs.id == rhs.id && lhs.id == rhs.id
     }
+    //どのような作業をしている？？
 }
